@@ -1,7 +1,6 @@
-package phoebe.tck.cookingapp
+package phoebe.tck.cookingapp.view.screens
 
 import android.widget.Toast
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -10,10 +9,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -31,22 +28,19 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import phoebe.tck.cookingapp.viewmodel.RecipeDetailViewModel
 
-// --- GIỮ NGUYÊN: Cấu trúc data class Ingredient bổ trợ cho giao diện cũ của bạn ---
 data class Ingredient(val name: String, val amount: String)
 
-// --- Giao diện Màn hình Chi tiết (Đã kết nối ViewModel nhưng giữ nguyên kiến trúc UI) ---
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecipeDetailScreen(
     recipeId: String?,
     onBackClick: () -> Unit,
-    viewModel: RecipeDetailViewModel = viewModel() // Tích hợp ViewModel mới
+    viewModel: RecipeDetailViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isInCart by viewModel.isInCart.collectAsState()
     val context = LocalContext.current
 
-    // Tự động kích hoạt gọi API tải chi tiết khi nhận được id từ Navigation
     LaunchedEffect(recipeId) {
         recipeId?.let {
             viewModel.fetchDishDetail(it)
@@ -54,7 +48,7 @@ fun RecipeDetailScreen(
         }
     }
 
-    // Quản lý trạng thái UI cũ của bạn
+    // Quản lý trạng thái UI
     var selectedTabIndex by remember { mutableIntStateOf(0) }
     val tabs = listOf("Nguyên liệu", "Cách làm")
 
@@ -76,7 +70,7 @@ fun RecipeDetailScreen(
             )
         }
         else {
-            // Khi có dữ liệu thật từ database, map các trường dữ liệu vào đúng giao diện cũ của bạn
+            // Khi có dữ liệu thật từ database, map các trường dữ liệu vào đúng giao diện
             uiState.dish?.let { dish ->
 
                 // Chuẩn hóa dữ liệu độ khó (0 -> Dễ, 1 -> Trung bình, 2 -> Khó) để đưa vào giao diện
@@ -86,7 +80,7 @@ fun RecipeDetailScreen(
                     else -> "Khó"
                 }
 
-                // Kết hợp mảng tên nguyên liệu và khối lượng song song từ API thành List<Ingredient> cũ của bạn
+                // Kết hợp mảng tên nguyên liệu và khối lượng song song từ API thành List<Ingredient>
                 val mappedIngredients = dish.ingredients.mapIndexed { index, name ->
                     Ingredient(
                         name = name,
@@ -97,7 +91,7 @@ fun RecipeDetailScreen(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    // Phần 1: Ảnh Hero & Các nút tương tác nổi (GIỮ NGUYÊN HOÀN TOÀN)
+                    // Phần 1: Ảnh Hero & Các nút tương tác nổi
                     item {
                         Box(modifier = Modifier
                             .fillMaxWidth()
@@ -172,7 +166,7 @@ fun RecipeDetailScreen(
                         }
                     }
 
-                    // Phần 2: Thông tin tiêu đề & Thông số (DỮ LIỆU THẬT)
+                    // Phần 2: Thông tin tiêu đề & Thông số
                     item {
                         Column(modifier = Modifier.padding(20.dp)) {
                             Text(
@@ -201,7 +195,7 @@ fun RecipeDetailScreen(
                         }
                     }
 
-                    // Phần 3: TabRow chuyển đổi Nguyên liệu / Cách làm (GIỮ NGUYÊN HOÀN TOÀN)
+                    // Phần 3: TabRow chuyển đổi Nguyên liệu / Cách làm
                     item {
                         TabRow(
                             selectedTabIndex = selectedTabIndex,
@@ -226,7 +220,7 @@ fun RecipeDetailScreen(
                         Spacer(modifier = Modifier.height(16.dp))
                     }
 
-                    // Phần 4: Nội dung của Tab (DỮ LIỆU THẬT)
+                    // Phần 4: Nội dung của Tab
                     if (selectedTabIndex == 0) {
                         // Danh sách Nguyên liệu thật sau khi map
                         itemsIndexed(mappedIngredients) { _, ingredient ->
@@ -246,7 +240,7 @@ fun RecipeDetailScreen(
     }
 }
 
-// --- GIỮ NGUYÊN HOÀN TOÀN: Các thành phần giao diện con (InfoChip, IngredientItem, StepItem) của bạn ---
+// --- Các thành phần giao diện con (InfoChip, IngredientItem, StepItem) ---
 @Composable
 fun InfoChip(icon: @Composable () -> Unit, text: String) {
     Row(

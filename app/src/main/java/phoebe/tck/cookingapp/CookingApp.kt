@@ -13,6 +13,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
+import phoebe.tck.cookingapp.view.screens.GroceryListScreen
+import phoebe.tck.cookingapp.view.screens.HomeScreen
+import phoebe.tck.cookingapp.view.screens.LoginScreen
+import phoebe.tck.cookingapp.view.screens.ProfileScreen
+import phoebe.tck.cookingapp.view.screens.RecipeDetailScreen
 
 enum class AppRoute(val title: String) {
     Home("Trang chủ"),
@@ -92,7 +97,9 @@ fun CookingAppShell() {
                 // UI chi tiết công thức
                 composable("recipe_detail/{recipeId}") { backStackEntry ->
                     val recipeId = backStackEntry.arguments?.getString("recipeId")
-                    RecipeDetailScreen(recipeId = recipeId, onBackClick = { navController.popBackStack() })
+                    RecipeDetailScreen(
+                        recipeId = recipeId,
+                        onBackClick = { navController.popBackStack() })
                 }
 
                 // UI giỏ đi chợ

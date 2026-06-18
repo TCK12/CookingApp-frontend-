@@ -1,4 +1,4 @@
-package phoebe.tck.cookingapp.ui.theme
+package phoebe.tck.cookingapp.view.theme
 
 import androidx.compose.ui.graphics.Color
 

@@ -1,4 +1,4 @@
-package phoebe.tck.cookingapp
+package phoebe.tck.cookingapp.view.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,7 +31,6 @@ fun HomeScreen(onRecipeClick: (String) -> Unit, viewModel: HomeViewModel = viewM
 
     val uiState by viewModel.uiState.collectAsState()
 
-    // ĐÃ THAY ĐỔI: Không dùng if-else bọc toàn bộ màn hình nữa
     if (uiState.errorMessage != null) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(text = uiState.errorMessage ?: "Lỗi không xác định", color = MaterialTheme.colorScheme.error)
@@ -46,7 +45,7 @@ fun HomeScreen(onRecipeClick: (String) -> Unit, viewModel: HomeViewModel = viewM
             contentPadding = PaddingValues(vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            // 1. Ô tìm kiếm LUÔN LUÔN hiển thị -> Giữ focus và không bao giờ mất bàn phím
+            // 1. Ô tìm kiếm
             item {
                 SearchBarUI(
                     searchText = uiState.searchQuery,
@@ -54,7 +53,7 @@ fun HomeScreen(onRecipeClick: (String) -> Unit, viewModel: HomeViewModel = viewM
                 )
             }
 
-            // 2. Danh mục món ăn LUÔN LUÔN hiển thị
+            // 2. Danh mục món ăn
             item {
                 Column {
                     Text(
@@ -88,7 +87,7 @@ fun HomeScreen(onRecipeClick: (String) -> Unit, viewModel: HomeViewModel = viewM
                 )
             }
 
-            // 4. ĐÃ CẬP NHẬT: Chỉ hiển thị Loading thay thế cho phần danh sách món ăn
+            // 4. Danh sách món ăn
             if (uiState.isLoading) {
                 item {
                     Box(

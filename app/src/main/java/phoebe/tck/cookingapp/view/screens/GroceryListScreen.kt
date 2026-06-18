@@ -1,4 +1,4 @@
-package phoebe.tck.cookingapp
+package phoebe.tck.cookingapp.view.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
